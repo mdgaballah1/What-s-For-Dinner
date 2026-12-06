@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What's For Dinner</title>
+  <link rel="stylesheet" href="./css/all.min.css" />
+  <link rel="stylesheet" href="./css/bootstrap.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg d-flex align-items-center justify-content-center">
+    <div class="container">
+      <div class="navbar-brand d-flex align-items-center justify-content-center gap-2" href="#">
+        <div class="icon"><i class="fa-solid fa-utensils"></i></div>
+        <div class="text">
+          <h1>What's For Dinner</h1>
+          <p>Your daily meal inspiration</p>
+        </div>
+      </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-lg-flex align-items-lg-center justify-content-lg-center">
+          <li>
+            <a href="#" class="d-flex align-items-center gap-2 text-decoration-none">
+              <i class="fa-solid fa-bookmark"></i>
+              <span class="nav-label d-lg-none">Saved Recipes</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="d-flex align-items-center gap-2 text-decoration-none">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span class="nav-label d-lg-none">Recent</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="d-flex align-items-center gap-2 text-decoration-none">
+              <i class="fa-solid fa-gear"></i>
+              <span class="nav-label d-lg-none">Settings</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="d-flex align-items-center gap-2 text-decoration-none">
+              <img src="./images/avatar-2.jpg" alt="Profile-Picture" />
+              <span class="nav-label d-lg-none">Profile</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="food py-5">
+    <div class="container">
+      <div class="row g-0">
+        <div class="col-lg-5 image position-relative">
+          <img id="recipeImage" class="w-100" src="" alt="" />
+          <div class="rating-badge d-inline-flex align-items-center gap-2 bg-white position-absolute">
+            <i class="fa-solid fa-star" style="color: #ffb800"></i>
+            <span id="ratingScore" class="rating-score"></span>
+            <span id="ratingCount" class="rating-count"></span>
+          </div>
+
+          <div class="description d-flex flex-row gap-5 position-absolute bg-white">
+            <div class="d-flex flex-column align-items-center justify-content-center text-center gap-2">
+              <i class="fa-solid fa-clock" style="color: #ff6900"></i>
+              <p class="mb-0 first">Prep Time</p>
+              <p id="Time" class="mb-0 second"></p>
+            </div>
+            <div class="d-flex flex-column align-items-center justify-content-center text-center gap-2">
+              <i class="fa-solid fa-fire-burner" style="color: #fb2c36"></i>
+              <p class="mb-0 first">Cook Time</p>
+              <p id="cookTime" class="mb-0 second"></p>
+            </div>
+            <div class="d-flex flex-column align-items-center justify-content-center text-center gap-2">
+              <i class="fa-solid fa-users" style="color: #2b7fff"></i>
+              <p class="mb-0 first">Servings</p>
+              <p id="servings" class="mb-0 second"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 bg-white position-relative">
+          <div class="d-flex flex-row gap-3 position-absolute top-icons">
+            <span id="tag-1"></span>
+            <span id="tag-2"></span>
+          </div>
+
+          <div class="head d-flex justify-content-between align-items-center">
+            <div class="text">
+              <h3 id="recipeTitle"></h3>
+              <p id="recipeDescription"></p>
+            </div>
+            <div class="icons d-flex align-items-center">
+              <button type="button">
+                <i class="fa-solid fa-bookmark"></i>
+              </button>
+              <button type="button">
+                <i class="fa-solid fa-share-nodes"></i>
+              </button>
+            </div>
+          </div>
+          <div id="Warning" class="prep-warning align-items-center gap-3">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+              <p id="WarningTitle" class="prep-warning-title mb-0"></p>
+              <p id="WarningText" class="prep-warning-text mb-0"></p>
+            </div>
+          </div>
+          <div class="services-wrap">
+            <ul class="nav nav-tabs services-tabs justify-content-center border-0">
+              <li class="nav-item">
+                <button class="nav-link active d-flex align-items-center gap-2" id="ingredients-tab"
+                  data-bs-toggle="tab" data-bs-target="#ingredients">
+                  <i class="fa-solid fa-list-check"></i><span>Ingredients</span>
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link d-flex align-items-center gap-2" id="instructions-tab" data-bs-toggle="tab"
+                  data-bs-target="#instructions">
+                  <i class="fa-solid fa-book-open"></i><span>Instructions</span>
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link d-flex align-items-center gap-2" id="nutrition-tab" data-bs-toggle="tab"
+                  data-bs-target="#nutrition">
+                  <i class="fa-solid fa-chart-pie"></i><span>Nutrition</span>
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link d-flex align-items-center gap-2" id="tips-tab" data-bs-toggle="tab"
+                  data-bs-target="#tips">
+                  <i class="fa-solid fa-lightbulb"></i><span>Chef's Tips</span>
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content mt-4">
+              <div class="tab-pane active" id="ingredients">
+                <div class="ingredients-card mx-auto">
+                  <ul id="ingredientsList" class="ingredients-list list-unstyled mb-0"></ul>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="instructions">
+                <div class="instructions-box">
+                  <ol id="instructionsList" class="instructions-list list-unstyled mb-0"></ol>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="nutrition">
+                <div id="nutritionGrid" class="nutrition-grid"></div>
+              </div>
+
+              <div class="tab-pane" id="tips">
+                <div id="tipsList" class="tips-list"></div>
+              </div>
+
+              <div class="recipe-footer-action">
+                <hr class="footer-divider" />
+                <button id="tryRecipeBtn" type="button" class="btn-try-recipe d-inline-flex align-items-center gap-2">
+                  <i class="fa-solid fa-arrows-rotate"></i>
+                  <span>Try Another Recipe</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="./js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+
+</html>
